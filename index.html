@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine 💖</title>
+  <style>
+    body {
+      background: #ffd6e0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #c2185b;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    #yes {
+      background: #e91e63;
+      color: white;
+    }
+    #no {
+      background: #cccccc;
+    }
+    #text {
+      margin-top: 20px;
+      font-size: 22px;
+      color: #880e4f;
+    }
+    #heart {
+      font-size: 120px;
+      display: none;
+      animation: pulse 0.8s infinite alternate;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.2); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h1> pawan Will you be my Valentine? 💘</h1>
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙃</button>
+    <div id="text"></div>
+    <div id="heart">❤️</div>
+  </div>
+
+  <script>
+    let noTexts = ["Seriously? 😒", "No way 😤"];
+    let i = 0;
+
+    document.getElementById("no").onclick = function () {
+      document.getElementById("text").innerText = noTexts[i];
+      i = (i + 1) % noTexts.length;
+    };
+
+    document.getElementById("yes").onclick = function () {
+      document.getElementById("text").innerText = "YAYYY 💕 I knew it!!!";
+      document.getElementById("heart").style.display = "block";
+    };
+  </script>
+</body>
+</html>
